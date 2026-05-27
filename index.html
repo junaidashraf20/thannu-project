@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>seeeeeen.in — Arabic Calligraphy & Resin Art</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0e0c08;
+  --deep:#160f06;
+  --warm:#1e1508;
+  --card:#1a1108;
+  --gold:#c8a84b;
+  --gold2:#e2c26a;
+  --gold3:#f5dfa0;
+  --teal:#1c9870;
+  --teal2:#2dbf8e;
+  --cream:#f0ddb0;
+  --muted:#8a7045;
+  --text:#e8d5a8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Cormorant Garamond',serif;overflow-x:hidden}
+
+.geo-band{width:100%;height:60px;overflow:hidden;background:var(--deep);border-bottom:1px solid rgba(200,168,75,0.3)}
+.geo-band svg{width:100%;height:60px}
+
+nav{
+  position:fixed;top:60px;left:0;right:0;z-index:100;
+  background:rgba(14,12,8,0.95);
+  border-bottom:1px solid rgba(200,168,75,0.2);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  backdrop-filter:blur(8px);
+}
+.nav-logo{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:1.5rem;color:var(--gold2);
+  direction:rtl;letter-spacing:0.05em;text-decoration:none;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-family:'Cinzel',serif;font-size:0.72rem;
+  letter-spacing:0.2em;color:var(--muted);
+  text-decoration:none;text-transform:uppercase;transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--gold2)}
+
+.hero{
+  min-height:100vh;
+  background:var(--deep);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding-top:120px;
+}
+.hero-geo-bg{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(60deg,rgba(200,168,75,0.04) 0px,rgba(200,168,75,0.04) 1px,transparent 1px,transparent 40px),
+    repeating-linear-gradient(-60deg,rgba(200,168,75,0.04) 0px,rgba(200,168,75,0.04) 1px,transparent 1px,transparent 40px),
+    repeating-linear-gradient(0deg,rgba(200,168,75,0.02) 0px,rgba(200,168,75,0.02) 1px,transparent 1px,transparent 40px);
+  pointer-events:none;
+}
+.hero-arch-svg{
+  position:absolute;top:0;left:0;width:100%;
+  pointer-events:none;opacity:0.18;
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;padding:3rem 2rem;
+  animation:fadeUp 1.2s ease forwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.bismillah{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:clamp(1.1rem,2.5vw,1.7rem);
+  color:var(--teal2);letter-spacing:0.1em;
+  direction:rtl;margin-bottom:2rem;display:block;
+}
+.hero-big-arabic{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:clamp(4rem,12vw,10rem);
+  font-weight:700;color:var(--cream);
+  line-height:1;direction:rtl;
+  margin-bottom:0.5rem;
+}
+.hero-brand{
+  font-family:'Cinzel',serif;
+  font-size:clamp(0.9rem,2vw,1.3rem);
+  letter-spacing:0.4em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:2rem;
+}
+.hero-ornament{
+  display:flex;align-items:center;justify-content:center;
+  gap:1.5rem;margin:1.5rem 0;
+}
+.hero-ornament-line{
+  flex:1;max-width:120px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.hero-ornament-line.r{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-ornament-star{color:var(--gold);font-size:1.2rem;font-family:'Noto Naskh Arabic',serif}
+.hero-tagline{
+  font-size:1.2rem;font-style:italic;
+  color:var(--muted);line-height:1.9;
+  max-width:480px;margin:0 auto 2.5rem;
+}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-gold{
+  padding:0.85rem 2.2rem;
+  border:1px solid var(--gold);
+  font-family:'Cinzel',serif;
+  font-size:0.72rem;letter-spacing:0.25em;
+  color:var(--gold);text-decoration:none;text-transform:uppercase;
+  transition:all 0.35s;
+  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  display:inline-block;
+}
+.btn-gold:hover{background:var(--gold);color:var(--ink)}
+.btn-teal{
+  padding:0.85rem 2.2rem;
+  border:1px solid var(--teal);
+  font-family:'Cinzel',serif;
+  font-size:0.72rem;letter-spacing:0.25em;
+  color:var(--teal2);text-decoration:none;text-transform:uppercase;
+  transition:all 0.35s;
+  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  display:inline-block;
+}
+.btn-teal:hover{background:var(--teal);color:white}
+
+.khatim{
+  display:flex;align-items:center;justify-content:center;
+  gap:1.5rem;padding:2rem 3rem;background:var(--deep);
+}
+.khatim-line{
+  flex:1;max-width:200px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,168,75,0.4));
+}
+.khatim-line.r{background:linear-gradient(90deg,rgba(200,168,75,0.4),transparent)}
+.khatim-center{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:1.2rem;color:rgba(200,168,75,0.5);
+  direction:rtl;letter-spacing:0.3em;
+}
+
+section{padding:5rem 3rem}
+.sec-header{text-align:center;margin-bottom:4rem}
+.sec-eyebrow{
+  font-family:'Cinzel',serif;font-size:0.68rem;
+  letter-spacing:0.35em;color:var(--teal2);
+  text-transform:uppercase;margin-bottom:1rem;display:block;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:300;
+  color:var(--cream);margin-bottom:1rem;
+}
+.sec-title em{font-style:italic;color:var(--gold2)}
+.sec-ornament{
+  display:flex;align-items:center;justify-content:center;
+  gap:1rem;margin-top:1.5rem;
+}
+.orn-line{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn-line.r{background:linear-gradient(90deg,var(--gold),transparent)}
+.orn-diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+
+.about{background:var(--warm);position:relative;overflow:hidden}
+.about-tile-bg{
+  position:absolute;inset:0;opacity:0.03;
+  background-image:repeating-conic-gradient(rgba(200,168,75,1) 0deg 10deg,transparent 10deg 90deg);
+  background-size:40px 40px;pointer-events:none;
+}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+  max-width:1100px;margin:0 auto;position:relative;z-index:1;
+}
+.about-verse{
+  position:relative;
+  border-left:2px solid var(--gold);
+  padding:2rem 2rem 2rem 2.5rem;
+}
+.about-verse::before{
+  content:'\275D';
+  position:absolute;top:-1rem;left:-0.8rem;
+  font-size:3rem;color:var(--gold);opacity:0.4;
+  font-family:Georgia,serif;line-height:1;
+}
+.about-arabic-verse{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:2.2rem;font-weight:600;
+  color:var(--cream);direction:rtl;
+  line-height:1.6;margin-bottom:1rem;text-align:right;
+}
+.about-translation{
+  font-size:1rem;font-style:italic;
+  color:var(--muted);line-height:1.8;
+  text-align:right;direction:rtl;
+}
+.about-text p{
+  font-size:1.1rem;line-height:1.9;
+  color:var(--muted);font-style:italic;margin-bottom:1.2rem;
+}
+.about-text p strong{color:var(--cream);font-style:normal}
+.stat-row{
+  display:flex;gap:2rem;margin-top:2rem;
+  border-top:1px solid rgba(200,168,75,0.15);padding-top:2rem;
+}
+.stat{text-align:center;flex:1}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:600;
+  color:var(--gold2);display:block;
+}
+.stat-lbl{
+  font-family:'Cinzel',serif;font-size:0.62rem;
+  letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;
+}
+
+.gallery{background:var(--ink)}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;max-width:1200px;margin:0 auto;
+  border:1px solid rgba(200,168,75,0.1);
+}
+.art-card{
+  position:relative;overflow:hidden;
+  cursor:pointer;aspect-ratio:3/4;background:var(--card);
+}
+.art-card:first-child{grid-column:span 2;aspect-ratio:2/1}
+.art-card:nth-child(4){grid-column:span 2;aspect-ratio:2/1}
+.art-frame{
+  position:absolute;inset:8px;
+  border:1px solid rgba(200,168,75,0.2);
+  pointer-events:none;z-index:2;transition:border-color 0.4s;
+}
+.art-card:hover .art-frame{border-color:rgba(200,168,75,0.6)}
+.art-inner{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 0.6s;
+}
+.art-card:hover .art-inner{transform:scale(1.04)}
+.art-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(10,7,3,0.95));
+  padding:3rem 1.5rem 1.5rem;
+  transform:translateY(8px);transition:transform 0.35s;z-index:3;
+}
+.art-card:hover .art-overlay{transform:translateY(0)}
+.art-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-style:italic;color:var(--cream);margin-bottom:0.25rem;
+}
+.art-arabic-tag{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:0.9rem;color:var(--gold2);direction:rtl;margin-bottom:0.4rem;
+}
+.art-price{
+  font-family:'Cinzel',serif;font-size:0.68rem;
+  letter-spacing:0.12em;color:var(--teal2);
+}
+.corner-ornament{position:absolute;z-index:2;width:20px;height:20px;pointer-events:none}
+.corner-ornament.tl{top:4px;left:4px;border-top:1.5px solid var(--gold);border-left:1.5px solid var(--gold)}
+.corner-ornament.tr{top:4px;right:4px;border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold)}
+.corner-ornament.bl{bottom:4px;left:4px;border-bottom:1.5px solid var(--gold);border-left:1.5px solid var(--gold)}
+.corner-ornament.br{bottom:4px;right:4px;border-bottom:1.5px solid var(--gold);border-right:1.5px solid var(--gold)}
+
+.fill-1{background:linear-gradient(135deg,#061510 0%,#0e2e20 50%,#061510 100%)}
+.fill-2{background:linear-gradient(135deg,#100d04 0%,#22180a 100%)}
+.fill-3{background:linear-gradient(135deg,#050f0e 0%,#0d2824 100%)}
+.fill-4{background:linear-gradient(135deg,#120e03 0%,#2e2208 100%)}
+.fill-5{background:linear-gradient(135deg,#080f0e 0%,#142a24 100%)}
+.placeholder-text{
+  font-family:'Noto Naskh Arabic',serif;
+  color:rgba(200,168,75,0.25);
+  direction:rtl;line-height:1.2;text-align:center;pointer-events:none;
+}
+
+.process{background:var(--deep);position:relative;overflow:hidden}
+.steps-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;max-width:1100px;margin:0 auto;position:relative;z-index:1;
+}
+.step{
+  text-align:center;padding:2rem 1.5rem;
+  position:relative;border-right:1px solid rgba(200,168,75,0.1);
+}
+.step:last-child{border-right:none}
+.step-num-arabic{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:3rem;font-weight:700;
+  color:rgba(200,168,75,0.12);display:block;margin-bottom:0.5rem;direction:rtl;
+}
+.step-hex{
+  width:60px;height:60px;margin:0 auto 1.5rem;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.step-hex svg{position:absolute;inset:0}
+.step-icon-lbl{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:1.6rem;color:var(--gold2);position:relative;z-index:1;direction:rtl;
+}
+.step-title{
+  font-family:'Cinzel',serif;font-size:0.7rem;
+  letter-spacing:0.22em;color:var(--cream);
+  text-transform:uppercase;margin-bottom:0.75rem;
+}
+.step-desc{font-size:1rem;font-style:italic;color:var(--muted);line-height:1.7}
+
+.inquiry{background:var(--warm);position:relative}
+.inq-grid{
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:4rem;max-width:1100px;margin:0 auto;align-items:start;
+}
+.inq-deco{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:8rem;color:rgba(200,168,75,0.06);
+  direction:rtl;line-height:0.9;margin-bottom:2rem;
+}
+.inq-text h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem;font-weight:300;font-style:italic;
+  color:var(--cream);margin-bottom:1.2rem;
+}
+.inq-text p{font-size:1.05rem;font-style:italic;color:var(--muted);line-height:1.9;margin-bottom:1.5rem}
+.contact-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.contact-hex{
+  width:38px;height:38px;flex-shrink:0;
+  border:1px solid rgba(200,168,75,0.3);
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(200,168,75,0.05);color:var(--gold2);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  font-size:0.7rem;font-family:'Cinzel',serif;letter-spacing:0.05em;
+}
+.contact-info strong{
+  display:block;font-family:'Cinzel',serif;
+  font-size:0.65rem;letter-spacing:0.18em;
+  color:var(--gold);font-style:normal;margin-bottom:0.2rem;
+}
+.contact-info span{font-size:0.95rem;color:var(--muted)}
+.form-field{margin-bottom:1.4rem}
+.form-field label{
+  display:block;font-family:'Cinzel',serif;
+  font-size:0.65rem;letter-spacing:0.22em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem;
+}
+.form-field input,.form-field select,.form-field textarea{
+  width:100%;
+  background:rgba(255,255,255,0.03);
+  border:none;border-bottom:1px solid rgba(200,168,75,0.25);
+  color:var(--text);padding:0.75rem 0;
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;
+  outline:none;transition:border-color 0.3s;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+  border-bottom-color:var(--gold2);
+}
+.form-field select option{background:#1a1108;color:var(--text)}
+.form-field textarea{height:100px;resize:vertical}
+.form-submit{
+  width:100%;padding:1rem;background:transparent;
+  border:1px solid var(--gold);
+  font-family:'Cinzel',serif;
+  font-size:0.75rem;letter-spacing:0.3em;
+  color:var(--gold);text-transform:uppercase;
+  cursor:pointer;transition:all 0.4s;
+  clip-path:polygon(16px 0%,100% 0%,calc(100% - 16px) 100%,0% 100%);
+  margin-top:0.5rem;
+}
+.form-submit:hover{background:var(--gold);color:var(--ink)}
+
+footer{
+  background:var(--deep);
+  border-top:1px solid rgba(200,168,75,0.15);
+  text-align:center;padding:3rem;
+}
+.footer-big{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:3.5rem;color:rgba(200,168,75,0.15);direction:rtl;margin-bottom:0.5rem;
+}
+.footer-brand{
+  font-family:'Cinzel',serif;font-size:0.75rem;
+  letter-spacing:0.4em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:1.5rem;
+}
+.footer-nav{
+  display:flex;gap:2.5rem;justify-content:center;
+  list-style:none;margin-bottom:1.5rem;
+}
+.footer-nav a{
+  font-family:'Cinzel',serif;font-size:0.62rem;
+  letter-spacing:0.2em;color:var(--muted);
+  text-decoration:none;text-transform:uppercase;transition:color 0.3s;
+}
+.footer-nav a:hover{color:var(--gold)}
+.footer-copy{font-size:0.9rem;font-style:italic;color:rgba(138,112,69,0.5)}
+
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.8s,transform 0.8s}
+.fade-in.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1.5rem}
+  section{padding:3.5rem 1.5rem}
+  .about-grid,.inq-grid{grid-template-columns:1fr;gap:2.5rem}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .art-card:first-child,.art-card:nth-child(4){grid-column:span 2}
+  .steps-row{grid-template-columns:1fr 1fr}
+  .step{border-right:none;border-bottom:1px solid rgba(200,168,75,0.1)}
+  .hero-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- GEOMETRIC HEADER BAND -->
+<div class="geo-band">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="geo" x="0" y="0" width="80" height="60" patternUnits="userSpaceOnUse">
+        <line x1="40" y1="0" x2="40" y2="60" stroke="#c8a84b" stroke-width="0.5" opacity="0.3"/>
+        <line x1="0" y1="30" x2="80" y2="30" stroke="#c8a84b" stroke-width="0.5" opacity="0.3"/>
+        <line x1="0" y1="0" x2="40" y2="30" stroke="#c8a84b" stroke-width="0.5" opacity="0.25"/>
+        <line x1="40" y1="30" x2="80" y2="0" stroke="#c8a84b" stroke-width="0.5" opacity="0.25"/>
+        <line x1="0" y1="60" x2="40" y2="30" stroke="#c8a84b" stroke-width="0.5" opacity="0.25"/>
+        <line x1="40" y1="30" x2="80" y2="60" stroke="#c8a84b" stroke-width="0.5" opacity="0.25"/>
+        <polygon points="40,10 50,25 40,40 30,25" fill="none" stroke="#c8a84b" stroke-width="0.5" opacity="0.4"/>
+        <circle cx="40" cy="30" r="3" fill="none" stroke="#c8a84b" stroke-width="0.5" opacity="0.5"/>
+        <circle cx="0" cy="0" r="2" fill="#c8a84b" opacity="0.3"/>
+        <circle cx="80" cy="0" r="2" fill="#c8a84b" opacity="0.3"/>
+        <circle cx="0" cy="60" r="2" fill="#c8a84b" opacity="0.3"/>
+        <circle cx="80" cy="60" r="2" fill="#c8a84b" opacity="0.3"/>
+      </pattern>
+    </defs>
+    <rect width="1440" height="60" fill="url(#geo)"/>
+  </svg>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">سـيـن</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#inquire">Commission</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-geo-bg"></div>
+  <svg class="hero-arch-svg" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100,500 L100,250 Q100,50 600,50 Q1100,50 1100,250 L1100,500" fill="none" stroke="#c8a84b" stroke-width="1"/>
+    <path d="M160,500 L160,280 Q160,120 600,120 Q1040,120 1040,280 L1040,500" fill="none" stroke="#c8a84b" stroke-width="0.5"/>
+    <path d="M220,500 L220,310 Q220,190 600,190 Q980,190 980,310 L980,500" fill="none" stroke="#c8a84b" stroke-width="0.3"/>
+    <circle cx="600" cy="50" r="6" fill="#c8a84b"/>
+    <circle cx="600" cy="50" r="12" fill="none" stroke="#c8a84b" stroke-width="0.5"/>
+    <circle cx="600" cy="50" r="20" fill="none" stroke="#c8a84b" stroke-width="0.3"/>
+    <line x1="0" y1="250" x2="1200" y2="250" stroke="#c8a84b" stroke-width="0.3" stroke-dasharray="4,8"/>
+  </svg>
+  <div class="hero-content fade-in">
+    <span class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+    <div class="hero-big-arabic">الخط</div>
+    <div class="hero-brand">S E E E E E E N . I N</div>
+    <div class="hero-ornament">
+      <div class="hero-ornament-line"></div>
+      <div class="hero-ornament-star">✦ فن عربي ✦</div>
+      <div class="hero-ornament-line r"></div>
+    </div>
+    <p class="hero-tagline">Sacred words rendered in flowing resin — handcrafted Arabic calligraphy for your home</p>
+    <div class="hero-btns">
+      <a href="#gallery" class="btn-gold">View Gallery</a>
+      <a href="#inquire" class="btn-teal">Commission a Piece</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="khatim">
+  <div class="khatim-line"></div>
+  <div class="khatim-center">❖ بسم الله ❖</div>
+  <div class="khatim-line r"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-tile-bg"></div>
+  <div class="sec-header fade-in">
+    <span class="sec-eyebrow">The Artist</span>
+    <h2 class="sec-title">Where Words Become <em>Art</em></h2>
+    <div class="sec-ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line r"></div>
+    </div>
+  </div>
+  <div class="about-grid fade-in">
+    <div class="about-verse">
+      <div class="about-arabic-verse">رب لما أنزلت<br>من خير فقير</div>
+      <div class="about-translation">"My Lord, indeed I am in need of whatever good You would send down to me"</div>
+    </div>
+    <div class="about-text">
+      <p>Each work is a <strong>conversation between sacred script and living material</strong> — Arabic letters cast in flowing resin, hand-painted in the deep teals and blues of open water.</p>
+      <p>From <strong>Quranic verses</strong> to personalised inscriptions, wedding gifts to statement wall pieces — every commission is made to order, carrying meaning as much as beauty.</p>
+      <p><strong>Customisation is the heart of every piece.</strong> Your words. Your palette. Your space.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-lbl">Handcrafted</span></div>
+        <div class="stat"><span class="stat-num">12″+</span><span class="stat-lbl">Wall Clocks</span></div>
+        <div class="stat"><span class="stat-num">&#8734;</span><span class="stat-lbl">Custom Orders</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="khatim" style="background:var(--warm)">
+  <div class="khatim-line"></div>
+  <div class="khatim-center">❖ معرض ❖</div>
+  <div class="khatim-line r"></div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="sec-header fade-in">
+    <span class="sec-eyebrow">Portfolio</span>
+    <h2 class="sec-title">Gallery from <em>@seeeeeen.in</em></h2>
+    <div class="sec-ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line r"></div>
+    </div>
+  </div>
+  <div class="gallery-grid fade-in">
+
+    <div class="art-card fill-1">
+      <div class="corner-ornament tl"></div><div class="corner-ornament tr"></div>
+      <div class="corner-ornament bl"></div><div class="corner-ornament br"></div>
+      <div class="art-frame"></div>
+      <div class="art-inner">
+        <img src="assets/artwork1.jpg" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="art-overlay">
+        <div class="art-title">Turquoise Watercolor Verse</div>
+        <div class="art-arabic-tag">على الماء · قلب المية</div>
+        <div class="art-price">Custom • Paper & Ink</div>
+      </div>
+    </div>
+
+    <div class="art-card fill-2">
+      <div class="corner-ornament tl"></div><div class="corner-ornament tr"></div>
+      <div class="corner-ornament bl"></div><div class="corner-ornament br"></div>
+      <div class="art-frame"></div>
+      <div class="art-inner">
+        <img src="Screenshot 2026-05-28 011119.png" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="art-overlay">
+        <div class="art-title">Resin Wall Clock</div>
+        <div class="art-arabic-tag">ساعة · فن الوقت</div>
+        <div class="art-price">₹2,500 • 12" Diameter</div>
+      </div>
+    </div>
+
+    <div class="art-card fill-3">
+      <div class="corner-ornament tl"></div><div class="corner-ornament tr"></div>
+      <div class="corner-ornament bl"></div><div class="corner-ornament br"></div>
+      <div class="art-frame"></div>
+      <div class="art-inner">
+        <img src="assets/artwork3.jpg" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="art-overlay">
+        <div class="art-title">Dark Slate Calligraphy</div>
+        <div class="art-arabic-tag">سبحان الله</div>
+        <div class="art-price">Custom • Mixed Media</div>
+      </div>
+    </div>
+
+    <div class="art-card fill-4">
+      <div class="corner-ornament tl"></div><div class="corner-ornament tr"></div>
+      <div class="corner-ornament bl"></div><div class="corner-ornament br"></div>
+      <div class="art-frame"></div>
+      <div class="art-inner">
+        <img src="assets/artwork4.jpg" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="art-overlay">
+        <div class="art-title">Sky Blue Paper Panel</div>
+        <div class="art-arabic-tag">فلا تنسي الجميل</div>
+        <div class="art-price">₹1,800 • Framed</div>
+      </div>
+    </div>
+
+    <div class="art-card fill-5">
+      <div class="corner-ornament tl"></div><div class="corner-ornament tr"></div>
+      <div class="corner-ornament bl"></div><div class="corner-ornament br"></div>
+      <div class="art-frame"></div>
+      <div class="art-inner">
+        <img src="assets/artwork5.jpg" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="art-overlay">
+        <div class="art-title">Circular Watercolor Art</div>
+        <div class="art-arabic-tag">عمرك سلام</div>
+        <div class="art-price">₹1,200 • Round Format</div>
+      </div>
+    </div>
+
+    <div class="art-card fill-1">
+      <div class="corner-ornament tl"></div><div class="corner-ornament tr"></div>
+      <div class="corner-ornament bl"></div><div class="corner-ornament br"></div>
+      <div class="art-frame"></div>
+      <div class="art-inner">
+        <img src="assets/artwork6.jpg" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="art-overlay">
+        <div class="art-title">Terracotta Script</div>
+        <div class="art-arabic-tag">رقاق نعيم</div>
+        <div class="art-price">₹1,500 • Warm Tones</div>
+      </div>
+    </div>
+
+    <div class="art-card fill-2">
+      <div class="corner-ornament tl"></div><div class="corner-ornament tr"></div>
+      <div class="corner-ornament bl"></div><div class="corner-ornament br"></div>
+      <div class="art-frame"></div>
+      <div class="art-inner">
+        <img src="assets/artwork7.jpg" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="art-overlay">
+        <div class="art-title">Textured Paper Verse</div>
+        <div class="art-arabic-tag">هدايا من فضائل</div>
+        <div class="art-price">Custom • Textured</div>
+      </div>
+    </div>
+
+    <div class="art-card fill-3">
+      <div class="corner-ornament tl"></div><div class="corner-ornament tr"></div>
+      <div class="corner-ornament bl"></div><div class="corner-ornament br"></div>
+      <div class="art-frame"></div>
+      <div class="art-inner">
+        <img src="assets/artwork8.jpg" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="art-overlay">
+        <div class="art-title">Teal Resin Statement</div>
+        <div class="art-arabic-tag">الإرادة والإيمان</div>
+        <div class="art-price">₹3,200 • Bold Colors</div>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:3rem">
+    <a href="https://www.instagram.com/seeeeeen.in" class="btn-teal" target="_blank">See More on Instagram</a>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="khatim">
+  <div class="khatim-line"></div>
+  <div class="khatim-center">❖ الصنعة ❖</div>
+  <div class="khatim-line r"></div>
+</div>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="sec-header fade-in">
+    <span class="sec-eyebrow">How it works</span>
+    <h2 class="sec-title">From <em>Vision</em> to Wall</h2>
+    <div class="sec-ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line r"></div>
+    </div>
+  </div>
+  <div class="steps-row fade-in">
+    <div class="step">
+      <span class="step-num-arabic">&#x661;</span>
+      <div class="step-hex">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="30,4 56,18 56,42 30,56 4,42 4,18" fill="none" stroke="#c8a84b" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <span class="step-icon-lbl">رس</span>
+      </div>
+      <div class="step-title">Inquire</div>
+      <p class="step-desc">Share your verse, name, or idea — size, colours, and occasion.</p>
+    </div>
+    <div class="step">
+      <span class="step-num-arabic">&#x662;</span>
+      <div class="step-hex">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="30,4 56,18 56,42 30,56 4,42 4,18" fill="none" stroke="#c8a84b" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <span class="step-icon-lbl">خط</span>
+      </div>
+      <div class="step-title">Design</div>
+      <p class="step-desc">Calligraphy layout sketched and shared for your approval.</p>
+    </div>
+    <div class="step">
+      <span class="step-num-arabic">&#x663;</span>
+      <div class="step-hex">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="30,4 56,18 56,42 30,56 4,42 4,18" fill="none" stroke="#c8a84b" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <span class="step-icon-lbl">فن</span>
+      </div>
+      <div class="step-title">Craft</div>
+      <p class="step-desc">Hand-lettered in ink, set in resin — 5 to 10 working days.</p>
+    </div>
+    <div class="step">
+      <span class="step-num-arabic">&#x664;</span>
+      <div class="step-hex">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="30,4 56,18 56,42 30,56 4,42 4,18" fill="none" stroke="#c8a84b" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <span class="step-icon-lbl">تسل</span>
+      </div>
+      <div class="step-title">Deliver</div>
+      <p class="step-desc">Carefully packed and shipped across India. Pickup in Chennai.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="khatim" style="background:var(--deep)">
+  <div class="khatim-line"></div>
+  <div class="khatim-center">❖ تواصل ❖</div>
+  <div class="khatim-line r"></div>
+</div>
+
+<!-- INQUIRY -->
+<section class="inquiry" id="inquire">
+  <div class="sec-header fade-in">
+    <span class="sec-eyebrow">Commission</span>
+    <h2 class="sec-title">Request a <em>Custom Piece</em></h2>
+    <div class="sec-ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line r"></div>
+    </div>
+  </div>
+  <div class="inq-grid fade-in">
+    <div>
+      <div class="inq-deco">طلب</div>
+      <div class="inq-text">
+        <h3>Every piece begins with a conversation</h3>
+        <p>Whether it's a verse close to your heart, a name for a wedding gift, or a statement piece for your wall — I'd love to bring it to life in ink and resin.</p>
+        <p>All works are fully customisable: size, colour palette, script style, and framing.</p>
+      </div>
+      <div class="contact-row">
+        <div class="contact-hex">IG</div>
+        <div class="contact-info"><strong>Instagram</strong><span>@seeeeeen.in</span></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-hex">IN</div>
+        <div class="contact-info"><strong>Location</strong><span>India &middot; Ships Nationwide</span></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-hex">5d</div>
+        <div class="contact-info"><strong>Turnaround</strong><span>5&ndash;10 working days</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="Enter your name">
+      </div>
+      <div class="form-field">
+        <label>Contact (Phone / Instagram)</label>
+        <input type="text" placeholder="@username or +91 xxxxx xxxxx">
+      </div>
+      <div class="form-field">
+        <label>Piece Type</label>
+        <select>
+          <option value="">Select a type...</option>
+          <option>Resin Wall Clock</option>
+          <option>Calligraphy Panel (Framed)</option>
+          <option>Custom Name Piece</option>
+          <option>Quranic Verse Artwork</option>
+          <option>Wedding / Gift Commission</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Your Message or Verse</label>
+        <textarea placeholder="Share the Arabic text, preferred colours, size, and any details..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSend(this)">Send Commission Request</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER GEO BAND (flipped) -->
+<div class="geo-band" style="transform:scaleY(-1);border-bottom:none;border-top:1px solid rgba(200,168,75,0.3)">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1440" height="60" fill="url(#geo)"/>
+  </svg>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-big">سـيـن</div>
+  <div class="footer-brand">S E E E E E E N . I N</div>
+  <ul class="footer-nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#inquire">Commission</a></li>
+    <li><a href="https://www.instagram.com/seeeeeen.in" target="_blank">Instagram</a></li>
+  </ul>
+  <p class="footer-copy">Handcrafted with love &middot; Custom orders welcome &middot; Ships across India</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('vis');
+      e.target.querySelectorAll('.fade-in').forEach((el, i) => {
+        setTimeout(() => el.classList.add('vis'), i * 120);
+      });
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+document.querySelector('.hero .fade-in').classList.add('vis');
+
+function handleSend(btn) {
+  btn.textContent = 'Request Sent ✦';
+  btn.style.background = 'var(--teal)';
+  btn.style.borderColor = 'var(--teal)';
+  btn.style.color = 'white';
+  setTimeout(() => {
+    btn.textContent = 'Send Commission Request';
+    btn.style.background = 'transparent';
+    btn.style.borderColor = 'var(--gold)';
+    btn.style.color = 'var(--gold)';
+  }, 3000);
+}
+</script>
+</body>
+</html>
